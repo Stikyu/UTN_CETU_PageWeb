@@ -57,7 +57,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 640) setOpen(false);
+      if (window.innerWidth > 1080) setOpen(false);
     });
   }
 
@@ -344,35 +344,6 @@
     });
   }
 
-  /* ---------------- Animaciones al hacer scroll ---------------- */
-  function initReveal() {
-    if (!("IntersectionObserver" in window) || reduceMotion) return;
-
-    var targets = $$(
-      ".hero h1, .hero .lead, .cta-row, .section-head, .subject, .roster-row, .group-card, .contact-form, .foot-col"
-    );
-    if (!targets.length) return;
-
-    targets.forEach(function (el) {
-      el.classList.add("reveal");
-    });
-
-    var observer = new IntersectionObserver(
-      function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("visible");
-          obs.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    targets.forEach(function (el) {
-      observer.observe(el);
-    });
-  }
-
   /* ---------------- Volver arriba ---------------- */
   function initBackToTop() {
     var button = document.createElement("button");
@@ -397,14 +368,212 @@
     });
   }
 
+  /* ---------------- Subir un apunte (PDF) ---------------- */
+  // Manda el PDF al Google Apps Script del centro, que lo guarda en Drive
+  // y lo reenvía por mail a cetufeti@gmail.com.
+  // EDITAR: pegá acá la URL que da Apps Script al publicar (termina en /exec).
+  // Los pasos están en el README, sección "Subir apuntes: activar el envío".
+  var UPLOAD_URL = "";
+  var UPLOAD_MAX_MB = 20;
+
+  function initUploadForm() {
+    var form = document.getElementById("uploadForm");
+    if (!form) return;
+
+    var input = document.getElementById("up-archivo");
+    var zone = document.getElementById("dropzone");
+    var zoneText = document.getElementById("dropzoneText");
+    var status = document.getElementById("uploadStatus");
+    var button = document.getElementById("uploadBtn");
+    var buttonText = button.textContent;
+    var sending = false;
+
+    function setStatus(message, isError) {
+      status.textContent = message;
+      status.classList.toggle("error", Boolean(isError));
+    }
+
+    function setError(field, message) {
+      var error = document.getElementById(field.id + "-error");
+      if (error) error.textContent = message || "";
+      field.classList.toggle("invalid", Boolean(message));
+      if (message) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+      if (field === input) zone.classList.toggle("invalid", Boolean(message));
+    }
+
+    function currentFile() {
+      return input.files && input.files[0];
+    }
+
+    function checkFile(file) {
+      if (!file) return "Elegí el PDF que querés mandar.";
+      var isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+      if (!isPdf) return "El archivo tiene que ser un PDF.";
+      if (file.size > UPLOAD_MAX_MB * 1024 * 1024) {
+        return (
+          "El PDF pesa " + formatSize(file.size) + ". El máximo es " +
+          UPLOAD_MAX_MB + " MB: pasanos el link de Drive por contacto."
+        );
+      }
+      return "";
+    }
+
+    function showFile() {
+      var file = currentFile();
+      zone.classList.toggle("has-file", Boolean(file));
+      if (file) {
+        zoneText.textContent = file.name + " · " + formatSize(file.size);
+        setError(input, checkFile(file));
+      } else {
+        zoneText.innerHTML = "<strong>Elegí un PDF</strong> o arrastralo acá";
+      }
+    }
+
+    input.addEventListener("change", showFile);
+
+    ["dragenter", "dragover"].forEach(function (type) {
+      zone.addEventListener(type, function (event) {
+        event.preventDefault();
+        zone.classList.add("dragging");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (type) {
+      zone.addEventListener(type, function () {
+        zone.classList.remove("dragging");
+      });
+    });
+    zone.addEventListener("drop", function (event) {
+      event.preventDefault();
+      if (event.dataTransfer && event.dataTransfer.files.length) {
+        input.files = event.dataTransfer.files;
+        showFile();
+      }
+    });
+
+    form.addEventListener("reset", function () {
+      window.setTimeout(function () {
+        $$("input, textarea", form).forEach(function (field) {
+          setError(field, "");
+        });
+        showFile();
+      }, 0);
+    });
+
+    function readAsBase64(file) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          resolve(String(reader.result).split(",")[1] || "");
+        };
+        reader.onerror = function () {
+          reject(reader.error);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (sending) return;
+
+      var fields = [
+        { el: form.nombre, msg: "Escribí tu nombre." },
+        { el: form.apellido, msg: "Escribí tu apellido." },
+        { el: form.materia, msg: "Escribí de qué materia es el apunte." },
+      ];
+      var errors = [];
+
+      fields.forEach(function (f) {
+        var bad = !f.el.value.trim();
+        setError(f.el, bad ? f.msg : "");
+        if (bad) errors.push(f.el);
+      });
+
+      var file = currentFile();
+      var fileError = checkFile(file);
+      setError(input, fileError);
+      if (fileError) errors.push(input);
+
+      if (errors.length) {
+        errors[0].focus();
+        setStatus(
+          errors.length === 1
+            ? "Revisá el campo marcado."
+            : "Revisá los " + errors.length + " campos marcados.",
+          true
+        );
+        return;
+      }
+
+      if (!UPLOAD_URL) {
+        setStatus(
+          "El envío de apuntes todavía no está activado. Mientras tanto, mandalo por WhatsApp o por mail a cetufeti@gmail.com.",
+          true
+        );
+        return;
+      }
+
+      sending = true;
+      button.disabled = true;
+      button.textContent = "Enviando…";
+      setStatus("Subiendo el PDF. Si es pesado puede tardar un minuto; no cierres la página.");
+
+      readAsBase64(file)
+        .then(function (data) {
+          return fetch(UPLOAD_URL, {
+            method: "POST",
+            // text/plain evita el control previo de CORS, que Apps Script no responde.
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              nombre: form.nombre.value.trim(),
+              apellido: form.apellido.value.trim(),
+              materia: form.materia.value.trim(),
+              comentario: form.comentario.value.trim(),
+              web: form.web.value,
+              nombreArchivo: file.name,
+              archivo: data,
+            }),
+          });
+        })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (result) {
+          if (!result || !result.ok) {
+            var failure = new Error((result && result.error) || "");
+            failure.fromServer = true;
+            throw failure;
+          }
+          form.reset();
+          window.setTimeout(function () {
+            setStatus("¡Listo! Recibimos tu apunte. Gracias por compartirlo.");
+          }, 10);
+        })
+        .catch(function (error) {
+          setStatus(
+            error && error.fromServer && error.message
+              ? error.message
+              : "No pudimos enviarlo. Revisá tu conexión y probá de nuevo.",
+            true
+          );
+        })
+        .then(function () {
+          sending = false;
+          button.disabled = false;
+          button.textContent = buttonText;
+        });
+    });
+  }
+
   function init() {
     initMobileNav();
     initPendingLinks();
     initPdfSizes();
-    initReveal();
     initBackToTop();
     initCopyButtons();
     initContactForm();
+    initUploadForm();
 
     initSearch({
       inputId: "resourceSearch",
