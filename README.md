@@ -197,6 +197,19 @@ Al lado de cada PDF propio aparece su tamaño (por ejemplo "3,7 MB"), para que
 nadie descargue algo pesado con datos móviles sin saberlo. Esto funciona con la
 página publicada o con un servidor local, no abriendo el archivo con doble clic.
 
+### Modo oscuro
+En el encabezado hay un botón con una **luna** (en modo claro) o un **sol**
+(en modo oscuro) para cambiar los colores de toda la página.
+
+- La primera vez, la página usa el modo del dispositivo: si el celular o la
+  compu están en modo oscuro, arranca en oscuro.
+- Si la persona aprieta el botón, la elección queda guardada en su navegador
+  y se mantiene en todas las páginas y en las próximas visitas.
+- Cada página tiene un script corto en el `<head>` que aplica el tema antes
+  de dibujar la página, para que no haya un destello blanco al cargar.
+- Los colores del modo oscuro están en `style.css`, en el bloque
+  `[data-theme="dark"]`, justo después de `:root`.
+
 ### Botones de copiar
 En el pie de página, el teléfono y el mail tienen un botón **"Copiar"** que los
 copia al portapapeles.
@@ -227,6 +240,9 @@ copia al portapapeles.
   | Fondo general | `--bg` | `#f6f9fc` |
   | Pie de página | `--navy` | `#0f1e36` |
 
+- **Modo oscuro** con el mismo estilo: fondo azul noche (`#0b1424`),
+  tarjetas `#121e33`, texto `#e6edf7` y links en un azul más claro
+  (`#6ea9f5`) para que se lean bien. Ver [Modo oscuro](#modo-oscuro).
 - Tipografía **Red Hat Display** para títulos y **Red Hat Text** para el
   texto (Google Fonts).
 - Los colores, bordes, sombras y radios están definidos como variables al
@@ -417,6 +433,8 @@ La página está publicada con **GitHub Pages** en
 - Se quitó la animación al bajar por la página. Ahora solo anima el inicio al
   cargar.
 - Link "Saltar al contenido" para navegar con teclado.
+- **Modo oscuro:** botón luna/sol en el encabezado. Sigue el modo del
+  dispositivo hasta que la persona elige, y recuerda la elección.
 - **Envío de apuntes activado:** el Google Apps Script quedó publicado (por
   ahora desde una cuenta personal) y su URL cargada en `script.js`.
 - **Página publicada** en GitHub Pages: <https://stikyu.github.io/UTN_CETU_PageWeb/>.
