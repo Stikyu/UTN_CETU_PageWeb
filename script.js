@@ -566,8 +566,78 @@
     });
   }
 
+  /* ---------------- Modo claro / oscuro ---------------- */
+  // El tema inicial lo pone el script corto del <head> de cada página (así no
+  // hay destello blanco). Acá va el botón para cambiarlo, y se recuerda la
+  // elección en el navegador. Si la persona nunca eligió, sigue al dispositivo.
+  var THEME_KEY = "tema";
+
+  function savedTheme() {
+    try {
+      var value = localStorage.getItem(THEME_KEY);
+      return value === "dark" || value === "light" ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function systemTheme() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#121e33" : "#ffffff");
+    var button = $(".theme-toggle");
+    if (button) {
+      var dark = theme === "dark";
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", dark ? "Activar modo claro" : "Activar modo oscuro");
+      button.title = dark ? "Modo claro" : "Modo oscuro";
+    }
+  }
+
+  function initThemeToggle() {
+    var nav = $(".nav");
+    if (!nav) return;
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "theme-toggle";
+    button.innerHTML =
+      '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' +
+      '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+
+    var hamburger = $(".nav-toggle", nav);
+    nav.insertBefore(button, hamburger || null);
+
+    applyTheme(document.documentElement.getAttribute("data-theme") || savedTheme() || systemTheme());
+
+    button.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (error) {}
+    });
+
+    // Si la persona nunca eligió, acompaña los cambios del dispositivo.
+    if (window.matchMedia) {
+      var query = window.matchMedia("(prefers-color-scheme: dark)");
+      var follow = function (event) {
+        if (!savedTheme()) applyTheme(event.matches ? "dark" : "light");
+      };
+      if (query.addEventListener) query.addEventListener("change", follow);
+      else if (query.addListener) query.addListener(follow);
+    }
+  }
+
   function init() {
     initMobileNav();
+    initThemeToggle();
     initPendingLinks();
     initPdfSizes();
     initBackToTop();
