@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subir un apunte · Centro de Estudiantes UTN</title>
+<meta name="description" content="Mandá tus apuntes en PDF al Centro de Estudiantes de la UTN San Nicolás para sumarlos a la página.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Vista previa al compartir el link (WhatsApp, Instagram, etc.).
+     og:image va con la URL completa porque WhatsApp no acepta rutas relativas.
+     Si la página cambia de dirección, actualizala acá. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Centro de Estudiantes UTN">
+<meta property="og:title" content="Subir un apunte · Centro de Estudiantes UTN">
+<meta property="og:description" content="Mandá tus apuntes en PDF al Centro de Estudiantes de la UTN San Nicolás para sumarlos a la página.">
+<meta property="og:image" content="https://stikyu.github.io/UTN_CETU_PageWeb/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">Centro de <span>Estudiantes</span> UTN</a>
+    <ul>
+      <li><a class="link" href="index.html">Inicio</a></li>
+      <li><a class="link" href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a class="link" href="recursos.html">Apuntes y videos</a></li>
+      <li><a class="link" href="grupos.html">Grupos</a></li>
+      <li><a class="link active" href="subir-apunte.html">Subir apunte</a></li>
+      <li><a class="link" href="contacto.html">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="on-paper" id="contenido">
+  <div class="wrap section-pad">
+    <div class="section-head">
+      <span class="tag">Subir un apunte</span>
+      <h2>Compartí tus apuntes con el resto del centro</h2>
+      <p>Mandanos el PDF con tu nombre y la materia. Lo revisamos y lo sumamos a la sección de apuntes y videos.</p>
+    </div>
+
+    <div class="upload-layout">
+      <form class="contact-form upload-form" id="uploadForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="up-nombre">Nombre</label>
+            <input type="text" id="up-nombre" name="nombre" required maxlength="60" placeholder="Tu nombre" autocomplete="given-name" aria-describedby="up-nombre-error">
+            <p class="field-error" id="up-nombre-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="up-apellido">Apellido</label>
+            <input type="text" id="up-apellido" name="apellido" required maxlength="60" placeholder="Tu apellido" autocomplete="family-name" aria-describedby="up-apellido-error">
+            <p class="field-error" id="up-apellido-error"></p>
+          </div>
+          <div class="form-field full">
+            <label for="up-materia">Materia</label>
+            <input type="text" id="up-materia" name="materia" required maxlength="100" list="materias" placeholder="Empezá a escribir y elegí de la lista" autocomplete="off" aria-describedby="up-materia-error">
+            <datalist id="materias">
+        <option value="Análisis Matemático I"></option>
+        <option value="Análisis Matemático II"></option>
+        <option value="Álgebra y Geometría Analítica"></option>
+        <option value="Física I"></option>
+        <option value="Física II"></option>
+        <option value="Inglés I"></option>
+        <option value="Inglés II"></option>
+        <option value="Inglés III"></option>
+        <option value="Ingeniería y Sociedad"></option>
+        <option value="Algoritmos y Estructuras de Datos"></option>
+        <option value="Lógica y Estructuras Discretas"></option>
+        <option value="Sistemas y Procesos de Negocio"></option>
+        <option value="Arquitectura de Computadoras"></option>
+        <option value="Paradigmas de Programación"></option>
+        <option value="Análisis de Sistemas de Información"></option>
+        <option value="Sintaxis y Semántica de los Lenguajes"></option>
+        <option value="Sistemas Operativos"></option>
+            </datalist>
+            <p class="field-error" id="up-materia-error"></p>
+          </div>
+          <div class="form-field full">
+            <span class="field-label" id="up-archivo-label">Archivo PDF</span>
+            <label class="dropzone" for="up-archivo" id="dropzone">
+              <input type="file" id="up-archivo" name="archivo" accept="application/pdf,.pdf" required aria-labelledby="up-archivo-label" aria-describedby="up-archivo-help up-archivo-error">
+              <span class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg></span>
+              <span class="dropzone-text" id="dropzoneText"><strong>Elegí un PDF</strong> o arrastralo acá</span>
+              <span class="dropzone-help" id="up-archivo-help">Solo PDF, hasta 20 MB.</span>
+            </label>
+            <p class="field-error" id="up-archivo-error"></p>
+          </div>
+          <div class="form-field full">
+            <label for="up-comentario">Comentario <span class="optional">(opcional)</span></label>
+            <textarea id="up-comentario" name="comentario" maxlength="1000" placeholder="Por ejemplo: resumen del primer parcial, año 2026, profesor/a…"></textarea>
+          </div>
+          <!-- Campo trampa contra spam: queda oculto para las personas. -->
+          <div class="hp" aria-hidden="true">
+            <label for="up-web">No completar</label>
+            <input type="text" id="up-web" name="web" tabindex="-1" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="uploadBtn">Enviar apunte</button>
+          <button type="reset" class="btn-reset">Borrar</button>
+        </div>
+        <p class="form-status" id="uploadStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="upload-notes" aria-label="Antes de enviar">
+        <h3>Antes de enviar</h3>
+        <ul>
+          <li>Que sea material propio o de la cátedra. Los libros de editoriales no se pueden publicar.</li>
+          <li>Si tenés varios archivos, juntalos en un solo PDF o mandalos de a uno.</li>
+          <li>Si pesa más de 20 MB, pasanos el link de Google Drive por <a href="contacto.html">contacto</a>.</li>
+          <li>Tu nombre llega con el archivo para saber de quién es. No se publica si no querés: avisanos en el comentario.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Centro de Estudiantes UTN</h4>
+        <p>Para consultas rápidas, escribile directo a cualquier integrante.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/5493364000001" target="_blank" rel="noopener">+54 9 3364 00-0001</a>
+        <a href="mailto:cetufeti@gmail.com">cetufeti@gmail.com</a>
+      </div>
+      <div class="foot-col">
+        <h4>Secciones</h4>
+        <a href="quienes-somos.html">Quiénes somos</a>
+        <a href="recursos.html">Apuntes y videos</a>
+        <a href="grupos.html">Grupos de WhatsApp</a>
+        <a href="subir-apunte.html">Subir un apunte</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      Página del Centro de Estudiantes UTN. Contenido de ejemplo — reemplazar por la información real.
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

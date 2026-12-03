@@ -5,27 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Centro de Estudiantes UTN</title>
 <meta name="description" content="Centro de Estudiantes de la UTN San Nicolás: integrantes, apuntes y videos por materia, y los grupos de WhatsApp de cada año.">
-<meta name="theme-color" content="#0b0f19">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Vista previa al compartir el link (WhatsApp, Instagram, etc.).
-     EDITAR: cuando la página esté publicada, cambiá og:image por la URL completa
-     (ej. https://tu-dominio/og-image.png); WhatsApp no acepta rutas relativas. -->
+     og:image va con la URL completa porque WhatsApp no acepta rutas relativas.
+     Si la página cambia de dirección, actualizala acá. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Centro de Estudiantes UTN">
 <meta property="og:title" content="Centro de Estudiantes UTN">
 <meta property="og:description" content="Centro de Estudiantes de la UTN San Nicolás: integrantes, apuntes y videos por materia, y los grupos de WhatsApp de cada año.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://stikyu.github.io/UTN_CETU_PageWeb/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site">
   <div class="nav">
     <a class="brand" href="index.html">Centro de <span>Estudiantes</span> UTN</a>
@@ -34,23 +35,55 @@
       <li><a class="link" href="quienes-somos.html">Quiénes somos</a></li>
       <li><a class="link" href="recursos.html">Apuntes y videos</a></li>
       <li><a class="link" href="grupos.html">Grupos</a></li>
+      <li><a class="link" href="subir-apunte.html">Subir apunte</a></li>
       <li><a class="link" href="contacto.html">Contacto</a></li>
     </ul>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11" /><path d="M4 19a2 2 0 0 0 2 2h13" /><path d="M8 8h8M8 12h8" /></svg>
-      Centro de Estudiantes
+<section class="hero" id="contenido">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11" /><path d="M4 19a2 2 0 0 0 2 2h13" /><path d="M8 8h8M8 12h8" /></svg>
+        UTN Facultad Regional San Nicolás
+      </div>
+      <h1>Todo lo que necesitás para cursar, en un solo lugar.</h1>
+      <p class="lead">Quiénes formamos el centro, apuntes y videos de las materias, y los grupos de WhatsApp para no perderte nada. Cualquier duda, escribinos.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="grupos.html">Unirme a un grupo de WhatsApp</a>
+        <a class="btn btn-ghost" href="quienes-somos.html">Ver integrantes</a>
+      </div>
     </div>
-    <h1>Todo lo que necesitás para cursar, en un solo lugar.</h1>
-    <p class="lead">Quiénes formamos el centro, apuntes y videos de las materias, y los grupos de WhatsApp para no perderte nada. Cualquier duda, escribinos.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="grupos.html">Unirme a un grupo de WhatsApp</a>
-      <a class="btn btn-ghost" href="quienes-somos.html">Ver integrantes</a>
-    </div>
+
+    <nav class="quick" aria-label="Accesos rápidos">
+      <div class="quick-title">Accesos rápidos</div>
+      <a class="quick-link" href="recursos.html">
+        <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+        <span><span class="quick-name">Apuntes y videos</span><span class="quick-desc">Materias básicas y de cada carrera</span></span>
+        <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="quick-link" href="grupos.html">
+        <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+        <span><span class="quick-name">Grupos de WhatsApp</span><span class="quick-desc">De 1er a 3er año y el general del centro</span></span>
+        <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="quick-link" href="quienes-somos.html">
+        <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+        <span><span class="quick-name">Integrantes</span><span class="quick-desc">Quiénes forman el centro este año</span></span>
+        <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="quick-link" href="subir-apunte.html">
+        <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg></span>
+        <span><span class="quick-name">Subir un apunte</span><span class="quick-desc">Mandanos tu PDF para sumarlo a la página</span></span>
+        <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="quick-link" href="contacto.html">
+        <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span><span class="quick-name">Contacto</span><span class="quick-desc">Escribinos por WhatsApp o por mail</span></span>
+        <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
   </div>
 </section>
 
@@ -71,6 +104,7 @@
         <a href="quienes-somos.html">Quiénes somos</a>
         <a href="recursos.html">Apuntes y videos</a>
         <a href="grupos.html">Grupos de WhatsApp</a>
+        <a href="subir-apunte.html">Subir un apunte</a>
       </div>
     </div>
     <div class="foot-bottom">
