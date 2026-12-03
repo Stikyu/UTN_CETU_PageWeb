@@ -373,7 +373,7 @@
   // y lo reenvía por mail a cetufeti@gmail.com.
   // EDITAR: pegá acá la URL que da Apps Script al publicar (termina en /exec).
   // Los pasos están en el README, sección "Subir apuntes: activar el envío".
-  var UPLOAD_URL = "";
+  var UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwNR70JGuBq3l4kzOjPxv5TOinpHcc4qpDVG0VlyHbYft9JaFPe8o0u4XlAwoEh3xrO/exec";
   var UPLOAD_MAX_MB = 20;
 
   function initUploadForm() {

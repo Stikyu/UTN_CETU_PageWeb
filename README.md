@@ -12,7 +12,6 @@ texto. Para verlo alcanza con un navegador.
 
 > **Estado:** en desarrollo. Los nombres, teléfonos y links de grupos son de
 > ejemplo y hay que reemplazarlos por los reales (ver [Pendientes](#pendientes)).
-> El envío de apuntes se activa siguiendo [estos pasos](#subir-apuntes-activar-el-envío).
 
 ---
 
@@ -179,8 +178,14 @@ En `subir-apunte.html` cualquier alumno o alumna puede mandar un PDF.
 - Los apuntes **no se publican solos**: el centro los revisa y, si están bien,
   los agrega a `recursos.html` como cualquier otro apunte.
 - Tiene un campo oculto contra robots de spam.
-- Mientras no esté activado (ver abajo), el formulario avisa que se mande el
-  PDF por WhatsApp o mail.
+- **Está activado.** El script está publicado desde una cuenta personal de
+  Gmail, no desde la del centro, porque no teníamos la contraseña de
+  cetufeti@gmail.com. Los mails igual llegan a cetufeti@gmail.com, pero salen
+  desde esa cuenta personal, y la carpeta de Drive con las copias queda en
+  ella. Cuando haya acceso a la cuenta del centro, conviene publicar el script
+  ahí (ver abajo) y cambiar la URL en `script.js`.
+- Si `UPLOAD_URL` queda vacía en `script.js`, el formulario no envía nada:
+  avisa que se mande el PDF por WhatsApp o mail.
 
 ### Links "Próximamente"
 Cualquier botón de apunte, video o grupo con `href="#"` se muestra
@@ -391,7 +396,8 @@ La página está publicada con **GitHub Pages** en
 - [ ] Material y links de **Física I**, **Física II** y **Análisis Matemático II**.
 - [ ] Material del resto de las materias básicas y de Sistemas.
 - [ ] Lista de materias de **Mecánica, Industrial, Eléctrica, Metalúrgica y Electrónica**.
-- [ ] Activar el envío de apuntes: pegar el script en la cuenta del centro y la URL en `script.js` (ver [pasos](#subir-apuntes-activar-el-envío)).
+- [ ] Pasar el script de subida de apuntes a la cuenta del centro cuando tengamos la contraseña (hoy está en una cuenta personal; ver [pasos](#subir-apuntes-activar-el-envío)).
+- [x] Activar el envío de apuntes (`UPLOAD_URL` cargada en `script.js`).
 - [x] Activar GitHub Pages y actualizar `og:image` con la URL completa.
 
 ---
@@ -411,6 +417,8 @@ La página está publicada con **GitHub Pages** en
 - Se quitó la animación al bajar por la página. Ahora solo anima el inicio al
   cargar.
 - Link "Saltar al contenido" para navegar con teclado.
+- **Envío de apuntes activado:** el Google Apps Script quedó publicado (por
+  ahora desde una cuenta personal) y su URL cargada en `script.js`.
 - **Página publicada** en GitHub Pages: <https://stikyu.github.io/UTN_CETU_PageWeb/>.
 - **Subir un apunte:** nueva página `subir-apunte.html` para que alumnos y
   alumnas manden PDFs con su nombre. Llegan por mail a cetufeti@gmail.com y
